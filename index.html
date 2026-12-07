@@ -51,13 +51,30 @@ const CATS=[
 ['food','🍽️','#f6e3cf','طعام','Food'],['drink','☕','#e3eef0','شرب','Drinks'],['fuel','⛽','#f1e0dc','بنزين','Fuel'],['shop','🛍️','#e6e3f1','مشتريات','Shopping'],
 ['bills','🧾','#e1ecdf','فواتير','Bills'],['kids','🧸','#f7e6ef','أطفال','Kids'],['car','🚗','#e4e8ee','سيارة','Car'],['health','💊','#f3e0e0','صحة','Health'],
 ['home','🏠','#ece6dc','منزل','Home'],['trans','🚕','#e8efe0','مواصلات','Transport'],['gift','🎁','#f5e9d3','هدايا','Gifts'],['other','📦','#e9e9e9','أخرى','Other']];
-const T={ar:{app:'مصروفاتي',home:'الرئيسية',all:'السجل',rep:'التقارير',set:'الإعدادات',spent:'المصروف هذا الشهر',budget:'الميزانية',left:'المتبقي',over:'تجاوزت الميزانية بمقدار',near:'اقتربت من حد الميزانية',add:'إضافة مصروف',edit:'تعديل',amount:'المبلغ',cat:'التصنيف',date:'التاريخ',note:'ملاحظة',pay:'طريقة الدفع',cash:'نقد',card:'بطاقة',other:'أخرى',save:'حفظ',del:'حذف',cancel:'إلغاء',receipt:'صورة الإيصال',search:'بحث...',none:'لا توجد مصروفات بعد',today:'اليوم',yest:'أمس',bycat:'حسب التصنيف',daily:'يومياً',avg:'متوسط يومي',count:'عدد العمليات',cur:'العملة',mbud:'الميزانية الشهرية',csv:'تصدير إلى Excel (CSV)',bak:'نسخة احتياطية',rest:'استعادة',clear:'مسح كل البيانات',sure:'متأكد؟',all2:'الكل',vs:'مقارنة بالشهر الماضي',top:'أكبر مصروف',catb:'ميزانية التصنيفات (اختياري)',rec:'متكرر شهرياً',recs:'المصروفات المتكررة تُضاف تلقائياً كل شهر'},
-en:{app:'My Expenses',home:'Home',all:'History',rep:'Reports',set:'Settings',spent:'Spent this month',budget:'Budget',left:'Left',over:'Over budget by',near:'Close to your budget limit',add:'Add expense',edit:'Edit',amount:'Amount',cat:'Category',date:'Date',note:'Note',pay:'Payment',cash:'Cash',card:'Card',other:'Other',save:'Save',del:'Delete',cancel:'Cancel',receipt:'Receipt photo',search:'Search...',none:'No expenses yet',today:'Today',yest:'Yesterday',bycat:'By category',daily:'Daily',avg:'Daily average',count:'Transactions',cur:'Currency',mbud:'Monthly budget',csv:'Export to Excel (CSV)',bak:'Backup',rest:'Restore',clear:'Delete all data',sure:'Are you sure?',all2:'All',vs:'vs last month',top:'Largest expense',catb:'Category budgets (optional)',rec:'Repeat monthly',recs:'Recurring expenses are added automatically each month'}};
-let S=JSON.parse(localStorage.getItem('exp_s')||'null')||{lang:'ar',cur:'ر.س',budget:0,cb:{}};
-let D=JSON.parse(localStorage.getItem('exp_d')||'[]');
+const T={ar:{app:'مصروفاتي',home:'الرئيسية',all:'السجل',rep:'التقارير',set:'الإعدادات',spent:'المصروف هذا الشهر',budget:'الميزانية',left:'المتبقي',over:'تجاوزت الميزانية بمقدار',near:'اقتربت من حد الميزانية',add:'إضافة مصروف',edit:'تعديل',amount:'المبلغ',cat:'التصنيف',date:'التاريخ',note:'ملاحظة',pay:'طريقة الدفع',cash:'نقد',card:'بطاقة',other:'أخرى',save:'حفظ',del:'حذف',cancel:'إلغاء',receipt:'صورة الإيصال',search:'بحث...',none:'لا توجد مصروفات بعد',today:'اليوم',yest:'أمس',bycat:'حسب التصنيف',daily:'يومياً',avg:'متوسط يومي',count:'عدد العمليات',cur:'العملة',mbud:'الميزانية الشهرية',csv:'تصدير إلى Excel (CSV)',bak:'نسخة احتياطية',rest:'استعادة',clear:'مسح كل البيانات',sure:'متأكد؟',all2:'الكل',vs:'مقارنة بالشهر الماضي',top:'أكبر مصروف',catb:'ميزانية التصنيفات (اختياري)',rec:'متكرر شهرياً',recs:'المصروفات المتكررة تُضاف تلقائياً كل شهر',serr:'تعذّر الحفظ (المساحة ممتلئة؟). لم يتغيّر شيء في بياناتك. جرّب حذف صور إيصالات قديمة.',rbad:'ملف النسخة الاحتياطية غير صالح. لم يتغيّر شيء.',rcf:'سيتم استبدال كل بياناتك الحالية ({a} مصروف) بالنسخة ({b} مصروف). متابعة؟',rskip:'تم تجاهل {n} سجل غير صالح.',rok:'تمت الاستعادة.'},
+en:{app:'My Expenses',home:'Home',all:'History',rep:'Reports',set:'Settings',spent:'Spent this month',budget:'Budget',left:'Left',over:'Over budget by',near:'Close to your budget limit',add:'Add expense',edit:'Edit',amount:'Amount',cat:'Category',date:'Date',note:'Note',pay:'Payment',cash:'Cash',card:'Card',other:'Other',save:'Save',del:'Delete',cancel:'Cancel',receipt:'Receipt photo',search:'Search...',none:'No expenses yet',today:'Today',yest:'Yesterday',bycat:'By category',daily:'Daily',avg:'Daily average',count:'Transactions',cur:'Currency',mbud:'Monthly budget',csv:'Export to Excel (CSV)',bak:'Backup',rest:'Restore',clear:'Delete all data',sure:'Are you sure?',all2:'All',vs:'vs last month',top:'Largest expense',catb:'Category budgets (optional)',rec:'Repeat monthly',recs:'Recurring expenses are added automatically each month',serr:'Could not save (storage full?). Your data was not changed. Try deleting old receipt photos.',rbad:'Invalid backup file. Nothing was changed.',rcf:'This will replace ALL your current data ({a} expenses) with the backup ({b} expenses). Continue?',rskip:'{n} invalid records were skipped.',rok:'Restored.'}};
+const CATIDS=CATS.map(c=>c[0]),IDRE=/^[\w.-]{1,40}$/;
+const defS=()=>({lang:'ar',cur:'ر.س',budget:0,cb:{}});
+function cleanS(s){const o=defS();if(!s||typeof s!=='object')return o;if(s.lang==='en')o.lang='en';if(typeof s.cur==='string'&&s.cur.trim())o.cur=s.cur.trim().slice(0,10);const b=Number(s.budget);if(isFinite(b)&&b>0&&b<1e12)o.budget=b;if(s.cb&&typeof s.cb==='object')CATIDS.forEach(k=>{const v=Number(s.cb[k]);if(isFinite(v)&&v>0&&v<1e12)o.cb[k]=v});return o}
+function cleanRec(r){if(!r||typeof r!=='object')return null;const a=Number(r.amount);if(!isFinite(a)||a<=0||a>1e9)return null;
+if(typeof r.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||isNaN(new Date(r.date)))return null;
+return{id:IDRE.test(String(r.id))?String(r.id):'i'+Date.now()+Math.random().toString(36).slice(2,8),amount:Math.round(a*100)/100,cat:CATIDS.includes(r.cat)?r.cat:'other',date:r.date,note:typeof r.note==='string'?r.note.slice(0,200):'',pay:['cash','card','other'].includes(r.pay)?r.pay:'cash',rec:r.rec===true,img:(typeof r.img==='string'&&r.img.length<400000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(r.img))?r.img:'',from:(typeof r.from==='string'&&IDRE.test(r.from))?r.from:undefined}}
+function cleanD(arr){const seen=new Set(),out=[];let bad=0;(Array.isArray(arr)?arr:[]).forEach(r=>{const c=cleanRec(r);if(!c){bad++;return}while(seen.has(c.id))c.id+='x';seen.add(c.id);out.push(c)});return{list:out,bad}}
+function parseBackup(text){let j;try{j=JSON.parse(text)}catch(e){return null}
+if(!j||typeof j!=='object'||!Array.isArray(j.D)||!j.S||typeof j.S!=='object'||j.D.length>50000)return null;
+const r=cleanD(j.D);if(j.D.length>0&&!r.list.length)return null;return{S:cleanS(j.S),D:r.list,bad:r.bad}}
+function readKey(k,fb){try{const v=localStorage.getItem(k);return v==null?fb:JSON.parse(v)}catch(e){return undefined}}
+function loadAll(){let s=readKey('exp_s',null),d=readKey('exp_d',[]);
+if(s===undefined||d===undefined||!Array.isArray(d)){const bs=readKey('exp_s_bak',null),bd=readKey('exp_d_bak',[]);if(bd!==undefined&&Array.isArray(bd)&&bs!==undefined){s=bs;d=bd}else{s=null;d=[]}}
+S=cleanS(s);D=cleanD(d).list}
+let S=defS(),D=[];loadAll();
 let tab='home',month=new Date().toISOString().slice(0,7),q='',catF='';
 const $=id=>document.getElementById(id);const t=k=>T[S.lang][k];
-const save=()=>{localStorage.setItem('exp_s',JSON.stringify(S));localStorage.setItem('exp_d',JSON.stringify(D))};
+function save(){const old={s:localStorage.getItem('exp_s'),d:localStorage.getItem('exp_d')};
+try{localStorage.setItem('exp_d',JSON.stringify(D));localStorage.setItem('exp_s',JSON.stringify(S));
+try{if(old.d!=null)localStorage.setItem('exp_d_bak',old.d);if(old.s!=null)localStorage.setItem('exp_s_bak',old.s)}catch(e){}return true}
+catch(e){try{if(old.d!=null)localStorage.setItem('exp_d',old.d);if(old.s!=null)localStorage.setItem('exp_s',old.s)}catch(_){}
+loadAll();alert(t('serr'));try{render()}catch(_){}return false}}
 const cat=id=>CATS.find(c=>c[0]===id)||CATS[11];const cn=c=>S.lang=='ar'?c[3]:c[4];
 const nf=n=>Number(n).toLocaleString(S.lang=='ar'?'ar-EG':'en-US',{maximumFractionDigits:2});
 const money=n=>nf(n)+' '+S.cur;
@@ -76,7 +93,7 @@ const a=$('alert');if(b&&sum>=b*.8){a.style.display='block';a.textContent=sum>b?
 const tabs=[['home','🏠'],['all','📋'],['rep','📊'],['set','⚙️']];
 $('nav').innerHTML=tabs.map(x=>`<button class="${tab==x[0]?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${t(x[0])}</button>`).join('')}
 function go(x){tab=x;render()}
-function rowH(e){const c=cat(e.cat);return `<div class="row" onclick="form('${e.id}')"><div class="ic" style="background:${c[2]}">${c[1]}</div><div class="mid"><b>${esc(e.note)||cn(c)}</b><span>${cn(c)} · ${t(e.pay||'cash')}${e.rec?' 🔁':''}${e.img?' 📎':''}</span></div><div class="amt">${money(e.amount)}</div></div>`}
+function rowH(e){const c=cat(e.cat);return `<div class="row" onclick="form('${esc(e.id)}')"><div class="ic" style="background:${c[2]}">${c[1]}</div><div class="mid"><b>${esc(e.note)||cn(c)}</b><span>${cn(c)} · ${t(e.pay||'cash')}${e.rec?' 🔁':''}${e.img?' 📎':''}</span></div><div class="amt">${money(e.amount)}</div></div>`}
 function list(L){if(!L.length)return `<div class="empty">🧾<br>${t('none')}</div>`;const g={};L.sort((a,b)=>b.date.localeCompare(a.date)||0).forEach(e=>(g[e.date]=g[e.date]||[]).push(e));
 return Object.keys(g).map(d=>`<div class="day">${dayLbl(d)} · ${nf(g[d].reduce((a,e)=>a+e.amount,0))} ${S.cur}</div><div class="card" style="padding:4px 14px">${g[d].map(rowH).join('')}</div>`).join('')}
 function mnav(){return `<div class="mnav"><button onclick="shift(-1)">${S.lang=='ar'?'›':'‹'}</button><b>${mname(month)}</b><button onclick="shift(1)">${S.lang=='ar'?'‹':'›'}</button></div>`}
@@ -93,21 +110,21 @@ v.innerHTML=mnav()+`<div class="card"><div class="row"><div class="mid"><span>${
 ${ps?`<div class="row"><div class="mid"><span>${t('vs')}</span><b style="color:${sum>ps?'var(--bad)':'var(--pri)'}">${sum>ps?'▲':'▼'} ${nf(Math.abs((sum-ps)/ps*100))}%</b></div>${top?`<div class="mid"><span>${t('top')}</span><b>${money(top.amount)}</b></div>`:''}</div>`:''}</div>
 <div class="card"><b>${t('bycat')}</b>${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,x])=>{const c=cat(k),cb=S.cb[k];return `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between"><span>${c[1]} ${cn(c)}</span><b>${money(x)} <small style="color:var(--mut)">${nf(x/sum*100)}%</small></b></div><div class="pbar"><i style="width:${x/sum*100}%;background:${cb&&x>cb?'var(--bad)':'var(--pri)'}"></i></div></div>`}).join('')||`<div class="empty">${t('none')}</div>`}</div>
 <div class="card" style="padding-bottom:30px"><b>${t('daily')}</b><div class="chart">${dd.map((x,i)=>`<div style="height:${x/mx*100}%">${i%5==0?`<small>${i+1}</small>`:''}</div>`).join('')}</div></div>`}
-if(tab=='set'){v.innerHTML=`<div class="card"><label>${t('cur')}</label><input value="${esc(S.cur)}" onchange="S.cur=this.value;save();render()"><label>${t('mbud')}</label><input type="number" inputmode="decimal" value="${S.budget||''}" onchange="S.budget=+this.value;save();render()"></div>
-<div class="card"><b>${t('catb')}</b>${CATS.map(c=>`<label>${c[1]} ${cn(c)}</label><input type="number" inputmode="decimal" value="${S.cb[c[0]]||''}" onchange="S.cb['${c[0]}']=+this.value;save()">`).join('')}</div>
+if(tab=='set'){v.innerHTML=`<div class="card"><label>${t('cur')}</label><input value="${esc(S.cur)}" onchange="S.cur=(this.value||'').trim().slice(0,10)||'ر.س';save();render()"><label>${t('mbud')}</label><input type="number" inputmode="decimal" value="${esc(S.budget||'')}" onchange="S.budget=Math.max(0,+this.value||0);save();render()"></div>
+<div class="card"><b>${t('catb')}</b>${CATS.map(c=>`<label>${c[1]} ${cn(c)}</label><input type="number" inputmode="decimal" value="${esc(S.cb[c[0]]||'')}" onchange="S.cb['${c[0]}']=Math.max(0,+this.value||0);save()">`).join('')}</div>
 <button class="btn" onclick="csv()">${t('csv')}</button><button class="btn sec" onclick="bak()">${t('bak')}</button><button class="btn sec" onclick="$('rf').click()">${t('rest')}</button><input type="file" id="rf" accept=".json" style="display:none" onchange="rest(this)">
 <button class="btn del" onclick="if(confirm(t('sure'))){D=[];save();render()}">${t('clear')}</button>`}}
 function form(id){const e=D.find(x=>x.id==id)||{id:'',amount:'',cat:'food',date:today(),note:'',pay:'cash',rec:false,img:''};let sel=e.cat,img=e.img;
-$('sheetBody').innerHTML=`<b style="font-size:18px">${id?t('edit'):t('add')}</b><label>${t('amount')} (${esc(S.cur)})</label><input class="amtin" id="fa" type="number" inputmode="decimal" step="0.01" value="${e.amount}" placeholder="0">
+$('sheetBody').innerHTML=`<b style="font-size:18px">${id?t('edit'):t('add')}</b><label>${t('amount')} (${esc(S.cur)})</label><input class="amtin" id="fa" type="number" inputmode="decimal" step="0.01" value="${esc(e.amount)}" placeholder="0">
 <label>${t('cat')}</label><div class="cats">${CATS.map(c=>`<div class="cat ${c[0]==sel?'on':''}" data-c="${c[0]}"><span>${c[1]}</span>${cn(c)}</div>`).join('')}</div>
-<label>${t('date')}</label><input id="fd" type="date" value="${e.date}"><label>${t('note')}</label><input id="fn" value="${esc(e.note)}">
+<label>${t('date')}</label><input id="fd" type="date" value="${esc(e.date)}"><label>${t('note')}</label><input id="fn" value="${esc(e.note)}">
 <label>${t('pay')}</label><select id="fp"><option value="cash" ${e.pay=='cash'?'selected':''}>${t('cash')}</option><option value="card" ${e.pay=='card'?'selected':''}>${t('card')}</option><option value="other" ${e.pay=='other'?'selected':''}>${t('other')}</option></select>
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fr" style="width:auto" ${e.rec?'checked':''}> ${t('rec')}</label>
-<label>${t('receipt')}</label><input type="file" id="fi" accept="image/*" capture="environment"><div id="pv">${img?`<img class="thumb" src="${img}">`:''}</div>
+<label>${t('receipt')}</label><input type="file" id="fi" accept="image/*" capture="environment"><div id="pv">${img?`<img class="thumb" src="${esc(img)}">`:''}</div>
 <button class="btn" id="fs">${t('save')}</button>${id?`<button class="btn del" id="fx">${t('del')}</button>`:''}<button class="btn sec" id="fc">${t('cancel')}</button>`;
 $('sheet').classList.add('show');
 document.querySelectorAll('.cat').forEach(el=>el.onclick=()=>{sel=el.dataset.c;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x==el))});
-$('fi').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,700/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.6);$('pv').innerHTML=`<img class="thumb" src="${img}">`};i.src=r.result};r.readAsDataURL(f)};
+$('fi').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,700/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.6);$('pv').innerHTML=`<img class="thumb" src="${esc(img)}">`};i.src=r.result};r.readAsDataURL(f)};
 $('fc').onclick=()=>$('sheet').classList.remove('show');
 if(id)$('fx').onclick=()=>{if(confirm(t('sure'))){D=D.filter(x=>x.id!=id);save();$('sheet').classList.remove('show');render()}};
 $('fs').onclick=()=>{const a=parseFloat($('fa').value);if(!(a>0)){$('fa').focus();return}
@@ -117,9 +134,12 @@ function dl(name,data,type){const a=document.createElement('a');a.href=URL.creat
 function csv(){const r=[['Date','Category','Note','Amount','Payment']].concat(D.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,cat(e.cat)[4],e.note,e.amount,e.pay]));
 dl('expenses.csv','\ufeff'+r.map(x=>x.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
 function bak(){dl('expenses-backup.json',JSON.stringify({S,D}),'application/json')}
-function rest(i){const f=i.files[0];if(!f)return;f.text().then(x=>{const j=JSON.parse(x);S=j.S;D=j.D;save();render()})}
+function rest(i){const f=i.files[0];if(!f)return;if(f.size>30e6){i.value='';alert(t('rbad'));return}
+f.text().then(x=>{i.value='';const p=parseBackup(x);if(!p){alert(t('rbad'));return}
+if(!confirm(t('rcf').replace('{a}',D.length).replace('{b}',p.D.length)))return;
+const oS=S,oD=D;S=p.S;D=p.D;if(save()){month=today().slice(0,7);render();alert(t('rok')+(p.bad?' '+t('rskip').replace('{n}',p.bad):''))}else{S=oS;D=oD;render()}}).catch(()=>{i.value='';alert(t('rbad'))})}
 $('fab').onclick=()=>form('');$('langBtn').onclick=()=>{S.lang=S.lang=='ar'?'en':'ar';save();render()};
 $('sheet').onclick=e=>{if(e.target.id=='sheet')$('sheet').classList.remove('show')};
 recur();render();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 </script></body></html>
